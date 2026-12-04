@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المصحف الشريف</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <button id="settingsBtn">⚙️</button>
+    <h2>المصحف الشريف 📖</h2>
+    <button id="surahsBtn">السور</button>
+</header>
+
+<div class="search-area">
+    <input id="searchInput" placeholder="ابحث عن سورة أو آية..." autocomplete="off">
+    <div id="suggestions" hidden></div>
+</div>
+
+<aside id="settingsPanel" class="settings" hidden>
+    <h3>إعدادات المصحف</h3>
+
+    <label>المظهر</label>
+    <select id="themeSelect">
+        <option value="paper">ورقي</option>
+        <option value="light">فاتح</option>
+        <option value="dark">داكن</option>
+    </select>
+
+    <label>حجم الآيات</label>
+    <input id="fontSize" type="range" min="25" max="48" value="35">
+
+    <label>الخط</label>
+    <select id="fontSelect">
+        <option value="serif">تقليدي</option>
+        <option value="sans">واضح</option>
+    </select>
+
+    <button id="closeSettings">إغلاق</button>
+</aside>
+
+<aside id="surahPanel" class="surah-panel" hidden>
+    <h3>فهرس السور</h3>
+    <div id="surahList"></div>
+</aside>
+
+<main>
+    <div id="surahTitle"></div>
+    <div id="mushaf" class="mushaf"></div>
+    <p id="loading">جاري تحميل المصحف...</p>
+</main>
+
+<div class="bottom-bar">
+    <button id="prevPage">السابق</button>
+    <span id="pageNumber">صفحة 1</span>
+    <button id="nextPage">التالي</button>
+</div>
+
+<div id="selectionToolbar" class="selection-toolbar" hidden>
+    <button id="copyBtn">نسخ</button>
+    <button id="listenBtn">استماع</button>
+    <button id="bookmarkBtn">علامة</button>
+    <button id="shareBtn">مشاركة</button>
+    <button id="tafsirBtn">تفسير</button>
+</div>
+
+<audio id="audioPlayer" controls hidden></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
